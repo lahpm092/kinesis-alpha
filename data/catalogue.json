@@ -1,0 +1,625 @@
+{
+ "metrics": [
+  {
+   "key": "top_speed",
+   "label": "Top speed",
+   "unit": "m/s",
+   "family": "kinematic",
+   "src": "measured",
+   "direction": 1,
+   "definition": "99th percentile of the smoothed pitch-space speed, guarding against tracking spikes above MAX_PLAUSIBLE_SPEED.",
+   "cite": "Reche-Soto 2023",
+   "fmt": ".2f",
+   "p90": false,
+   "min_n": 1
+  },
+  {
+   "key": "mean_speed",
+   "label": "Mean speed",
+   "unit": "m/s",
+   "family": "kinematic",
+   "src": "measured",
+   "direction": 1,
+   "definition": "Mean speed over every frame the player is tracked.",
+   "cite": "",
+   "fmt": ".2f",
+   "p90": false,
+   "min_n": 1
+  },
+  {
+   "key": "distance",
+   "label": "Distance covered",
+   "unit": "m",
+   "family": "kinematic",
+   "src": "derived",
+   "direction": 1,
+   "definition": "Path length in pitch meters, normalised to 90 minutes of play.",
+   "cite": "",
+   "fmt": ".0f",
+   "p90": true,
+   "min_n": 1
+  },
+  {
+   "key": "hsr_distance",
+   "label": "High-speed running",
+   "unit": "m",
+   "family": "kinematic",
+   "src": "derived",
+   "direction": 1,
+   "definition": "Distance covered above 5.5 m/s, per 90.",
+   "cite": "",
+   "fmt": ".0f",
+   "p90": true,
+   "min_n": 1
+  },
+  {
+   "key": "sprint_count",
+   "label": "Sprints",
+   "unit": "n",
+   "family": "kinematic",
+   "src": "derived",
+   "direction": 1,
+   "definition": "Excursions above 7.0 m/s lasting at least 0.4 s, per 90.",
+   "cite": "Reche-Soto 2023",
+   "fmt": ".1f",
+   "p90": true,
+   "min_n": 2
+  },
+  {
+   "key": "max_accel",
+   "label": "Peak acceleration",
+   "unit": "m/s\u00b2",
+   "family": "kinematic",
+   "src": "measured",
+   "direction": 1,
+   "definition": "95th percentile of positive longitudinal acceleration.",
+   "cite": "Harper 2019",
+   "fmt": ".2f",
+   "p90": false,
+   "min_n": 1
+  },
+  {
+   "key": "max_decel",
+   "label": "Peak deceleration",
+   "unit": "m/s\u00b2",
+   "family": "kinematic",
+   "src": "measured",
+   "direction": 1,
+   "definition": "95th percentile of |negative| acceleration \u2014 the braking capacity that separates elite change-of-direction from the rest.",
+   "cite": "Harper 2019",
+   "fmt": ".2f",
+   "p90": false,
+   "min_n": 1
+  },
+  {
+   "key": "accel_load",
+   "label": "Acceleration load",
+   "unit": "a.u.",
+   "family": "kinematic",
+   "src": "derived",
+   "direction": 1,
+   "definition": "Time integral of |acceleration|, per 90 \u2014 a mechanical work proxy.",
+   "cite": "",
+   "fmt": ".0f",
+   "p90": true,
+   "min_n": 1
+  },
+  {
+   "key": "accel_events",
+   "label": "Accel/decel events",
+   "unit": "n",
+   "family": "kinematic",
+   "src": "derived",
+   "direction": 1,
+   "definition": "Crossings of \u00b13.0 m/s\u00b2, per 90.",
+   "cite": "Harper 2019",
+   "fmt": ".1f",
+   "p90": true,
+   "min_n": 1
+  },
+  {
+   "key": "mean_third",
+   "label": "Mean position",
+   "unit": "0\u20131",
+   "family": "spatial",
+   "src": "measured",
+   "direction": 0,
+   "definition": "Mean position along the attacking axis, 0 at own goal line, 1 at the opponent's. The basis of the inferred position group.",
+   "cite": "",
+   "fmt": ".2f",
+   "p90": false,
+   "min_n": 1
+  },
+  {
+   "key": "lateral_range",
+   "label": "Lateral range",
+   "unit": "m",
+   "family": "spatial",
+   "src": "measured",
+   "direction": 0,
+   "definition": "Interquartile span across the pitch width.",
+   "cite": "",
+   "fmt": ".1f",
+   "p90": false,
+   "min_n": 1
+  },
+  {
+   "key": "longitudinal_range",
+   "label": "Longitudinal range",
+   "unit": "m",
+   "family": "spatial",
+   "src": "measured",
+   "direction": 0,
+   "definition": "Interquartile span along the pitch length.",
+   "cite": "",
+   "fmt": ".1f",
+   "p90": false,
+   "min_n": 1
+  },
+  {
+   "key": "space_owned",
+   "label": "Space owned",
+   "unit": "m\u00b2",
+   "family": "spatial",
+   "src": "derived",
+   "direction": 1,
+   "definition": "Mean area of the player's Voronoi cell within the pitch \u2014 the ground they alone can reach first.",
+   "cite": "Fonseca 2012",
+   "fmt": ".0f",
+   "p90": false,
+   "min_n": 1
+  },
+  {
+   "key": "pressure",
+   "label": "Opponent pressure",
+   "unit": "m",
+   "family": "spatial",
+   "src": "measured",
+   "direction": -1,
+   "definition": "Mean distance to the nearest opponent. Lower means they habitually operate in tight space.",
+   "cite": "",
+   "fmt": ".1f",
+   "p90": false,
+   "min_n": 1
+  },
+  {
+   "key": "team_coupling",
+   "label": "Team coupling",
+   "unit": "r",
+   "family": "spatial",
+   "src": "derived",
+   "direction": 0,
+   "definition": "Correlation between the player's longitudinal motion and their team centroid \u2014 how tightly they move with the block.",
+   "cite": "Duarte 2013",
+   "fmt": ".2f",
+   "p90": false,
+   "min_n": 1
+  },
+  {
+   "key": "closing_rate",
+   "label": "Closing rate",
+   "unit": "m/s",
+   "family": "spatial",
+   "src": "derived",
+   "direction": 1,
+   "definition": "Mean absolute rate of change of the distance to the nearest opponent while that distance is under 10 m \u2014 the relative velocity of the duel. High means they engage and disengage quickly rather than drifting alongside their marker.",
+   "cite": "",
+   "fmt": ".2f",
+   "p90": false,
+   "min_n": 1
+  },
+  {
+   "key": "touches",
+   "label": "Touches",
+   "unit": "n",
+   "family": "ball",
+   "src": "measured",
+   "direction": 1,
+   "definition": "Frames the player is the closest to the ball within 2 m, grouped into contiguous possessions, per 90.",
+   "cite": "",
+   "fmt": ".1f",
+   "p90": true,
+   "min_n": 4
+  },
+  {
+   "key": "possession_time",
+   "label": "Time on ball",
+   "unit": "s",
+   "family": "ball",
+   "src": "measured",
+   "direction": 0,
+   "definition": "Mean duration of a possession.",
+   "cite": "",
+   "fmt": ".2f",
+   "p90": false,
+   "min_n": 4
+  },
+  {
+   "key": "pass_attempts",
+   "label": "Passes attempted",
+   "unit": "n",
+   "family": "ball",
+   "src": "derived",
+   "direction": 1,
+   "definition": "Possessions ending with the ball travelling above 4 m/s to another player, per 90.",
+   "cite": "",
+   "fmt": ".1f",
+   "p90": true,
+   "min_n": 3
+  },
+  {
+   "key": "pass_completion",
+   "label": "Pass completion",
+   "unit": "%",
+   "family": "ball",
+   "src": "derived",
+   "direction": 1,
+   "definition": "Share of pass attempts whose next possessor is a teammate.",
+   "cite": "",
+   "fmt": ".1f",
+   "p90": false,
+   "min_n": 6
+  },
+  {
+   "key": "pass_length",
+   "label": "Mean pass length",
+   "unit": "m",
+   "family": "ball",
+   "src": "measured",
+   "direction": 0,
+   "definition": "Mean ball travel distance on completed passes.",
+   "cite": "",
+   "fmt": ".1f",
+   "p90": false,
+   "min_n": 4
+  },
+  {
+   "key": "progressive",
+   "label": "Progressive carry",
+   "unit": "m",
+   "family": "ball",
+   "src": "derived",
+   "direction": 1,
+   "definition": "Metres of forward progress made while in possession, per 90.",
+   "cite": "",
+   "fmt": ".0f",
+   "p90": true,
+   "min_n": 4
+  },
+  {
+   "key": "turnovers",
+   "label": "Turnovers",
+   "unit": "n",
+   "family": "ball",
+   "src": "derived",
+   "direction": -1,
+   "definition": "Possessions ending with an opponent taking the ball, per 90.",
+   "cite": "",
+   "fmt": ".1f",
+   "p90": true,
+   "min_n": 3
+  },
+  {
+   "key": "launch_speed",
+   "label": "Launch speed",
+   "unit": "m/s",
+   "family": "ballistic",
+   "src": "measured",
+   "direction": 1,
+   "definition": "Speed of the ball at the instant it leaves the foot, from a ballistic arc fitted to the ball's pixels through a camera lifted off the pitch plane.",
+   "cite": "",
+   "fmt": ".1f",
+   "p90": false,
+   "min_n": 4
+  },
+  {
+   "key": "launch_elevation",
+   "label": "Launch elevation",
+   "unit": "\u00b0",
+   "family": "ballistic",
+   "src": "measured",
+   "direction": 0,
+   "definition": "Angle above the horizontal at release. The number that separates a player who plays along the floor from one who goes over the top.",
+   "cite": "",
+   "fmt": ".1f",
+   "p90": false,
+   "min_n": 4
+  },
+  {
+   "key": "aerial_share",
+   "label": "Aerial share",
+   "unit": "0\u20131",
+   "family": "ballistic",
+   "src": "derived",
+   "direction": 0,
+   "definition": "Share of this player's releases whose fitted arc rises more than 0.45 m \u2014 the ball genuinely leaving the turf rather than skidding.",
+   "cite": "",
+   "fmt": ".2f",
+   "p90": false,
+   "min_n": 5
+  },
+  {
+   "key": "launch_curve",
+   "label": "Curve",
+   "unit": "m/s\u00b2",
+   "family": "ballistic",
+   "src": "measured",
+   "direction": 1,
+   "definition": "Lateral acceleration of the flight perpendicular to the launch direction: what sidespin does to the ball. Fitted against a penalty, so a straight ball is reported as straight.",
+   "cite": "",
+   "fmt": ".2f",
+   "p90": false,
+   "min_n": 4
+  },
+  {
+   "key": "release_sigma",
+   "label": "Release dispersion",
+   "unit": "rad",
+   "family": "ballistic",
+   "src": "derived",
+   "direction": -1,
+   "definition": "Sideways miss at arrival divided by the range struck over \u2014 the angular scatter of a release. Sideways only: a receiver can run along a pass and cannot run across one.",
+   "cite": "",
+   "fmt": ".3f",
+   "p90": false,
+   "min_n": 4
+  },
+  {
+   "key": "stride_freq",
+   "label": "Stride frequency",
+   "unit": "Hz",
+   "family": "biomechanical",
+   "src": "derived",
+   "direction": 1,
+   "definition": "Dominant frequency of the knee-angle signal while running above 4 m/s.",
+   "cite": "",
+   "fmt": ".2f",
+   "p90": false,
+   "min_n": 16
+  },
+  {
+   "key": "knee_rom",
+   "label": "Knee range of motion",
+   "unit": "\u00b0",
+   "family": "biomechanical",
+   "src": "measured",
+   "direction": 1,
+   "definition": "Interior knee angle span (5th\u201395th percentile) during running.",
+   "cite": "",
+   "fmt": ".0f",
+   "p90": false,
+   "min_n": 1
+  },
+  {
+   "key": "hip_rom",
+   "label": "Hip range of motion",
+   "unit": "\u00b0",
+   "family": "biomechanical",
+   "src": "measured",
+   "direction": 1,
+   "definition": "Interior hip angle span during running.",
+   "cite": "",
+   "fmt": ".0f",
+   "p90": false,
+   "min_n": 1
+  },
+  {
+   "key": "peak_knee_omega",
+   "label": "Peak knee angular velocity",
+   "unit": "\u00b0/s",
+   "family": "biomechanical",
+   "src": "derived",
+   "direction": 1,
+   "definition": "95th percentile of |d\u03b8/dt| at the knee by central difference \u2014 the swing-leg speed that underwrites top-end running.",
+   "cite": "",
+   "fmt": ".0f",
+   "p90": false,
+   "min_n": 1
+  },
+  {
+   "key": "peak_hip_omega",
+   "label": "Peak hip angular velocity",
+   "unit": "\u00b0/s",
+   "family": "biomechanical",
+   "src": "derived",
+   "direction": 1,
+   "definition": "95th percentile of |d\u03b8/dt| at the hip.",
+   "cite": "",
+   "fmt": ".0f",
+   "p90": false,
+   "min_n": 1
+  },
+  {
+   "key": "trunk_lean",
+   "label": "Trunk lean",
+   "unit": "\u00b0",
+   "family": "biomechanical",
+   "src": "measured",
+   "direction": 0,
+   "definition": "Mean deviation of the neck\u2013hip axis from vertical while running.",
+   "cite": "",
+   "fmt": ".1f",
+   "p90": false,
+   "min_n": 1
+  },
+  {
+   "key": "asymmetry",
+   "label": "Limb asymmetry",
+   "unit": "%",
+   "family": "biomechanical",
+   "src": "derived",
+   "direction": -1,
+   "definition": "Mean |left \u2212 right| / (left + right) over knee and hip range of motion and peak angular velocity. A standing injury-risk and coachability signal.",
+   "cite": "Bishop 2018",
+   "fmt": ".1f",
+   "p90": false,
+   "min_n": 12
+  },
+  {
+   "key": "scan_rate",
+   "label": "Scan rate",
+   "unit": "1/min",
+   "family": "perception",
+   "src": "derived",
+   "direction": 1,
+   "definition": "Head-yaw reversals per minute, from the nose-to-ear geometry \u2014 a proxy for visual exploration before receiving.",
+   "cite": "Jordet 2020",
+   "fmt": ".1f",
+   "p90": false,
+   "min_n": 1
+  },
+  {
+   "key": "turn_sharpness",
+   "label": "Change of direction",
+   "unit": "\u00b0/m",
+   "family": "perception",
+   "src": "derived",
+   "direction": 1,
+   "definition": "Heading change per metre travelled while above 4 m/s.",
+   "cite": "",
+   "fmt": ".2f",
+   "p90": false,
+   "min_n": 1
+  }
+ ],
+ "pillars": {
+  "athletic": {
+   "top_speed": 0.3,
+   "max_accel": 0.2,
+   "max_decel": 0.2,
+   "hsr_distance": 0.15,
+   "sprint_count": 0.15
+  },
+  "technical": {
+   "pass_completion": 0.35,
+   "progressive": 0.25,
+   "touches": 0.15,
+   "pass_length": 0.1,
+   "turnovers": 0.15
+  },
+  "spatial": {
+   "space_owned": 0.3,
+   "pressure": 0.2,
+   "closing_rate": 0.2,
+   "team_coupling": 0.12,
+   "lateral_range": 0.08,
+   "longitudinal_range": 0.1
+  },
+  "mechanical": {
+   "peak_knee_omega": 0.25,
+   "knee_rom": 0.2,
+   "hip_rom": 0.15,
+   "stride_freq": 0.2,
+   "asymmetry": 0.2
+  },
+  "cognitive": {
+   "scan_rate": 0.55,
+   "turn_sharpness": 0.45
+  }
+ },
+ "pillar_weights": {
+  "athletic": 0.28,
+  "technical": 0.26,
+  "spatial": 0.18,
+  "mechanical": 0.16,
+  "cognitive": 0.12
+ },
+ "sim_params": {
+  "v_max": {
+   "from": "top_speed",
+   "unit": "m/s",
+   "src": "measured"
+  },
+  "a_max": {
+   "from": "max_accel",
+   "unit": "m/s\u00b2",
+   "src": "measured"
+  },
+  "d_max": {
+   "from": "max_decel",
+   "unit": "m/s\u00b2",
+   "src": "measured"
+  },
+  "endurance": {
+   "from": "accel_load",
+   "unit": "0\u20131",
+   "src": "derived"
+  },
+  "pass_acc": {
+   "from": "pass_completion",
+   "unit": "0\u20131",
+   "src": "measured"
+  },
+  "pass_range": {
+   "from": "pass_length",
+   "unit": "m",
+   "src": "measured"
+  },
+  "control": {
+   "from": "possession_time",
+   "unit": "0\u20131",
+   "src": "derived"
+  },
+  "vision": {
+   "from": "scan_rate",
+   "unit": "0\u20131",
+   "src": "derived"
+  },
+  "agility": {
+   "from": "turn_sharpness",
+   "unit": "0\u20131",
+   "src": "derived"
+  },
+  "press_resist": {
+   "from": "pressure",
+   "unit": "0\u20131",
+   "src": "derived"
+  }
+ },
+ "sim_technique": {
+  "aim_sigma": {
+   "unit": "rad",
+   "src": "derived",
+   "from": [
+    "pass_completion",
+    "pass_length",
+    "release_sigma"
+   ],
+   "label": "Aim dispersion",
+   "definition": "Angular scatter of a release at nominal range. Solved from the player's measured pass completion over their measured pass length \u2014 the angle whose error ellipse misses a receiver exactly as often as they do \u2014 and cross-checked against the release dispersion stage06b fitted directly off the footage."
+  },
+  "loft_share": {
+   "unit": "0\u20131",
+   "src": "derived",
+   "from": [
+    "aerial_share"
+   ],
+   "label": "Loft propensity",
+   "definition": "How often this player takes the ball off the ground, shrunk toward the measured population share by how few of their own flights were observed."
+  },
+  "curve": {
+   "unit": "m/s\u00b2",
+   "src": "derived",
+   "from": [
+    "launch_curve"
+   ],
+   "label": "Curve",
+   "definition": "Lateral acceleration this player puts on a ball, same pooling."
+  },
+  "receive": {
+   "unit": "0\u20131",
+   "src": "derived",
+   "from": [
+    "possession_time",
+    "pressure"
+   ],
+   "label": "First touch",
+   "definition": "Probability of controlling a ball arriving at a nominal 8 m/s along the ground with nobody within 6 m. The simulator degrades it with arrival speed, arrival height and pressure."
+  }
+ },
+ "provenance": {
+  "measured": "Read off the footage, or its ground truth, directly.",
+  "derived": "Computed from measured quantities by the stated formula.",
+  "modelled": "An assumption. Every one of these is editable."
+ }
+}

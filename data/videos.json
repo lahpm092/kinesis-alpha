@@ -1,0 +1,150 @@
+{
+ "generated": "2026-08-10T19:10:13Z",
+ "pitch": [
+  105.0,
+  68.0
+ ],
+ "videos": [
+  {
+   "vid": "SNGS-021",
+   "path": "data/videos/SNGS-021.mp4",
+   "source": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 25.0,
+    "duration": 30.0,
+    "bytes": 66662330
+   },
+   "analysis": {
+    "fps": 12.5,
+    "frames": 375,
+    "width": 1920,
+    "height": 1080,
+    "window": null
+   },
+   "truth": "data/truth/SNGS-021.json",
+   "truth_available": true,
+   "n_tracks": 50,
+   "n_players": 23,
+   "seconds": 30.0,
+   "player_seconds": 337.8,
+   "calib": {
+    "method": "truth-correspondences",
+    "rms_m": 0.147
+   },
+   "teams": {
+    "left": {
+     "kit": "#4a4d8b",
+     "keeper_kit": "#ad843d",
+     "n": 21
+    },
+    "right": {
+     "kit": "#c1c6d9",
+     "keeper_kit": null,
+     "n": 20
+    }
+   },
+   "stages": {
+    "identity": true,
+    "observations": true,
+    "calib": true,
+    "spans": true
+   },
+   "pooled": true
+  },
+  {
+   "vid": "SNGS-033",
+   "path": "data/videos/SNGS-033.mp4",
+   "source": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 25.0,
+    "duration": 30.0,
+    "bytes": 64004600
+   },
+   "analysis": {
+    "fps": 12.5,
+    "frames": 375,
+    "width": 1920,
+    "height": 1080,
+    "window": null
+   },
+   "truth": "data/truth/SNGS-033.json",
+   "truth_available": true,
+   "n_tracks": 44,
+   "n_players": 25,
+   "seconds": 30.0,
+   "player_seconds": 224.6,
+   "calib": {
+    "method": "truth-correspondences",
+    "rms_m": 0.161
+   },
+   "teams": {
+    "left": {
+     "kit": "#6d6f88",
+     "keeper_kit": null,
+     "n": 33
+    },
+    "right": {
+     "kit": "#c6dc18",
+     "keeper_kit": "#bc8e6e",
+     "n": 8
+    }
+   },
+   "stages": {
+    "identity": true,
+    "observations": true,
+    "calib": true,
+    "spans": true
+   },
+   "pooled": true
+  },
+  {
+   "vid": "SNGS-052",
+   "path": "data/videos/SNGS-052.mp4",
+   "source": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 25.0,
+    "duration": 30.0,
+    "bytes": 73671536
+   },
+   "analysis": {
+    "fps": 12.5,
+    "frames": 375,
+    "width": 1920,
+    "height": 1080,
+    "window": null
+   },
+   "truth": "data/truth/SNGS-052.json",
+   "truth_available": true,
+   "n_tracks": 53,
+   "n_players": 24,
+   "seconds": 30.0,
+   "player_seconds": 324.5,
+   "calib": {
+    "method": "truth-correspondences",
+    "rms_m": 0.138
+   },
+   "teams": {
+    "left": {
+     "kit": "#313c3a",
+     "keeper_kit": null,
+     "n": 13
+    },
+    "right": {
+     "kit": "#a7b281",
+     "keeper_kit": "#e9f0e8",
+     "n": 29
+    }
+   },
+   "stages": {
+    "identity": true,
+    "observations": true,
+    "calib": true,
+    "spans": true
+   },
+   "pooled": true
+  }
+ ]
+}
