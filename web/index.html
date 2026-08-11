@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KINESIS ALPHA — Player Asset Intelligence</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2317161A'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='19' fill='%233F7D5B'%3E%CE%B1%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/styles/main.css" />
+</head>
+<body>
+
+  <header class="topbar" id="topbar">
+    <a class="wordmark" href="#hero">KINESIS<em>ALPHA</em></a>
+    <nav class="topnav" id="topnav">
+      <a href="#intake" data-nav>Intake</a>
+      <a href="#profiles" data-nav>Profiles</a>
+      <a href="#simulator" data-nav>Simulator</a>
+      <a href="#leaderboard" data-nav>Leaderboard</a>
+      <a href="#capital" data-nav>Capital</a>
+      <a href="#method" data-nav>Method</a>
+    </nav>
+    <div class="progress-hair" id="progressHair"></div>
+  </header>
+
+  <main id="app">
+
+    <!-- ============================== HERO =============================== -->
+    <section class="scene scene--hero" id="hero">
+      <div class="hero-inner">
+        <p class="kicker reveal">Player asset intelligence</p>
+        <h1 class="hero-title reveal">
+          A footballer is<br />an <em>asset</em> you can measure.
+        </h1>
+        <p class="hero-sub reveal">
+          ALPHA takes match video — any match video — and returns a priced book of
+          players. Segmentation and skeletons give us the body; calibration gives
+          us the pitch; the two together give us a performance record no scout can
+          keep by eye. Then it simulates the squad you are thinking of buying, and
+          tells you what development is worth.
+        </p>
+        <div class="hero-cta reveal">
+          <a class="btn btn--primary" href="#profiles">Open the book</a>
+          <a class="btn" href="#simulator">Run a match</a>
+        </div>
+        <div class="hero-figures reveal" id="heroFigures"></div>
+      </div>
+      <div class="reveal" id="heroStage">
+        <div class="viewer" id="heroViewer" style="aspect-ratio:16/9">
+          <div class="viewer-hud viewer-hud--tl" id="heroHudTL"></div>
+          <div class="viewer-hud viewer-hud--br" id="heroHudBR"></div>
+        </div>
+        <p class="note" style="margin-top:10px" id="heroCaption"></p>
+      </div>
+    </section>
+
+    <!-- ============================= INTAKE ============================== -->
+    <section class="scene" id="intake">
+      <div class="scene-head">
+        <p class="kicker">01 · Intake</p>
+        <h2>Video in. Evidence out.</h2>
+        <p class="scene-lede">
+          Every figure in this product traces back to a frame. Footage is
+          segmented with SAM&nbsp;3, articulated with RTMPose, calibrated to the
+          pitch in metres, and only then measured. Below is the whole chain of
+          custody for the material currently loaded — including where our own
+          estimates disagree with ground truth.
+        </p>
+      </div>
+      <div class="stage-frame" id="intakeStage"><p class="loading">loading…</p></div>
+    </section>
+
+    <!-- ============================ PROFILES ============================= -->
+    <section class="scene scene--dark" id="profiles">
+      <div class="scene-head">
+        <p class="kicker kicker--dark">02 · Profiles</p>
+        <h2>Twenty-two strangers,<br />resolved into players.</h2>
+        <p class="scene-lede">
+          The pipeline does not know anyone's name. It knows a kit, a number, a
+          set of limb proportions and a gait — and that is enough to follow the
+          same body across matches and build one record for them. Each profile
+          below is a pooled measurement, with the provenance of every number and
+          the confidence that comes from how long we have actually watched.
+        </p>
+      </div>
+      <div class="stage-frame" id="profilesStage"><p class="loading">loading…</p></div>
+    </section>
+
+    <!-- =========================== SIMULATOR ============================= -->
+    <section class="scene scene--dark" id="simulator">
+      <div class="scene-head">
+        <p class="kicker kicker--dark">03 · Simulator</p>
+        <h2>Play the squad<br />before you buy it.</h2>
+        <p class="scene-lede">
+          Pick from the profiled players and put them on the pitch as pieces.
+          Every piece moves on its own measured ceilings — top speed, acceleration,
+          braking, passing range and accuracy — and the match runs under the full
+          laws of the game: throw-ins, corners, goal kicks, offside, fouls,
+          restarts. The ball and the goal nets are rigid-body and soft-body
+          physics, not animation.
+        </p>
+      </div>
+      <div class="stage-frame" id="simulatorStage"><p class="loading">loading…</p></div>
+    </section>
+
+    <!-- ========================== LEADERBOARD ============================ -->
+    <section class="scene scene--ledger" id="leaderboard">
+      <div class="scene-head">
+        <p class="kicker kicker--ledger">04 · Leaderboard</p>
+        <h2>The book, ranked.</h2>
+        <p class="scene-lede">
+          Performance is only half of an asset. The other half is how much of it
+          is still ahead — the headroom a training programme can actually convert.
+          Rank by what you are underwriting: today's output, tomorrow's ceiling,
+          or the spread between them.
+        </p>
+      </div>
+      <div class="stage-frame" id="leaderboardStage"><p class="loading">loading…</p></div>
+    </section>
+
+    <!-- ============================ CAPITAL ============================== -->
+    <section class="scene scene--ledger" id="capital">
+      <div class="scene-head">
+        <p class="kicker kicker--ledger">05 · Capital</p>
+        <h2>Develop, hold, sell.</h2>
+        <p class="scene-lede">
+          The thesis is simple and old: buy undervalued athletic capital, improve
+          it, sell it on. What follows is that thesis written as a model —
+          valuation, development uplift, discounted cash flow, injury and
+          volatility risk, and the portfolio those positions add up to. Every
+          assumption is a control you can move.
+        </p>
+      </div>
+      <div class="stage-frame" id="capitalStage"><p class="loading">loading…</p></div>
+    </section>
+
+    <!-- ============================= METHOD ============================== -->
+    <section class="scene" id="method">
+      <div class="scene-head">
+        <p class="kicker">06 · Method</p>
+        <h2>What we measured,<br />what we assumed.</h2>
+        <p class="scene-lede">
+          A valuation is only as honest as its weakest input. Every metric in
+          this product carries a tag — <span class="prov prov--measured">measured</span>,
+          <span class="prov prov--derived">derived</span> or
+          <span class="prov prov--modelled">modelled</span> — and this section is
+          the full accounting: the formula behind each number, the literature it
+          comes from, and the places where a single camera cannot tell you what a
+          GPS vest would.
+        </p>
+      </div>
+      <div class="stage-frame" id="methodStage"><p class="loading">loading…</p></div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <span>KINESIS ALPHA · built on the KINESIS performance pipeline</span>
+    <span id="footerProvenance"></span>
+  </footer>
+
+  <div class="paper-grain" aria-hidden="true"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

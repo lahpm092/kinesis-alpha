@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KINESIS ALPHA — pieces</title>
+  <link rel="stylesheet" href="/styles/main.css" />
+</head>
+<body class="scene scene--dark" style="min-height:auto;padding:24px">
+  <p class="kicker kicker--dark">Geometry check · sim/pieces.js</p>
+  <div class="viewer" id="stage" style="aspect-ratio:21/9">
+    <div class="viewer-hud viewer-hud--tl" id="hud"></div>
+    <div class="viewer-hud viewer-hud--br">drag to orbit · H highlights · L toggles pitch labels</div>
+  </div>
+  <p class="note" style="margin-top:10px" id="cap">loading…</p>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+    import { createPitch, CENTRE, toWorld } from './pitch.js';
+    import { loadPieces, makePiece, KINDS, BASE_RADIUS } from './pieces.js';
+
+    const stage = document.getElementById('stage');
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    stage.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(38, 21 / 9, 0.5, 400);
+    const pitch = createPitch(scene, { showLabels: false });
+
+    // ?glb=0 points the loader at a path that cannot exist, which is how you
+    // eyeball the lathed fallback against the authored asset.
+    const useGlb = new URLSearchParams(location.search).get('glb') !== '0';
+
+    // A rank of six along the halfway line, alternating the light and dark set.
+    const GAP = 2.1;
+    const lib = await loadPieces(useGlb ? undefined : '/models/__fallback__.glb');
+    const pieces = KINDS.map((kind, i) => {
+      const x = CENTRE[0] + (i - (KINDS.length - 1) / 2) * GAP;
+      const g = makePiece(kind, { side: i % 2 ? 'b' : 'a', label: kind.slice(0, 2).toUpperCase() });
+      g.position.copy(toWorld([x, CENTRE[1]]));
+      // Heading 0 is +x, which is across the camera: the knight in profile.
+      g.setHeading(0.4);                     // eased round to a three-quarter view
+      scene.add(g);
+      return { kind, g, source: lib.sources[kind] };
+    });
+
+    // Low and close: the angle the simulator actually uses, which is the only
+    // angle at which the silhouettes have to work.
+    const target = new THREE.Vector3(CENTRE[0], 1.05, CENTRE[1]);
+    camera.position.set(CENTRE[0] + 1.5, 2.9, CENTRE[1] + 13.5);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.target.copy(target);
+    controls.enableDamping = true;
+    controls.minDistance = 4;
+    controls.maxDistance = 220;            // far enough to check the whole pitch
+    controls.maxPolarAngle = 1.52;
+    controls.update();
+
+    let hot = false, labels = false;
+    addEventListener('keydown', (e) => {
+      const k = e.key.toLowerCase();
+      if (k === 'h') { hot = !hot; for (const p of pieces) p.g.setHighlight(hot); }
+      if (k === 'l') { labels = !labels; pitch.setLabels(labels); }
+    });
+
+    const resize = () => {
+      const w = stage.clientWidth, h = stage.clientHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    };
+    addEventListener('resize', resize);
+    resize();
+
+    document.getElementById('hud').textContent =
+      `${pieces.length} pieces · footprint r ${BASE_RADIUS} m`;
+    document.getElementById('cap').textContent = pieces
+      .map((p) => `${p.kind} ${p.g.userData.height.toFixed(2)} m (${p.source})`)
+      .join('  ·  ');
+
+    renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+  </script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+{
+ "videos": [
+  {
+   "vid": "SNGS-021",
+   "calibration": {
+    "method": "truth-correspondences",
+    "held_out_median_m": 0.147,
+    "held_out_p90_m": 0.306,
+    "reported_rms_m": 0.147,
+    "frames_uncalibrated": 0
+   },
+   "detection": {
+    "annotated_player_frames": 5964,
+    "recall": 0.899,
+    "unmatched_detections": 672,
+    "match_radius_px": 45.0
+   },
+   "tracking": {
+    "annotated_players_seen": 23,
+    "our_tracks_per_player_median": 8.0,
+    "our_tracks_per_player_p90": 16.6
+   },
+   "team": {
+    "n": 33,
+    "accuracy": 1.0,
+    "note": "the kit clusters are unlabelled; scored under the better of the two possible namings"
+   },
+   "jersey": {
+    "annotated": 17,
+    "read": 2,
+    "read_rate": 0.118,
+    "accuracy_when_read": 0.5
+   },
+   "ball": {
+    "source": "truth",
+    "estimator_quality": "poor",
+    "coverage": 1.0,
+    "estimator_validation": {
+     "truth_frames": 375,
+     "proposed": 88,
+     "recall": 0.235,
+     "median_err_px": 514.9,
+     "within_25px": 0.0
+    }
+   }
+  },
+  {
+   "vid": "SNGS-033",
+   "calibration": {
+    "method": "truth-correspondences",
+    "held_out_median_m": 0.161,
+    "held_out_p90_m": 0.423,
+    "reported_rms_m": 0.161,
+    "frames_uncalibrated": 31
+   },
+   "detection": {
+    "annotated_player_frames": 3977,
+    "recall": 0.815,
+    "unmatched_detections": 427,
+    "match_radius_px": 45.0
+   },
+   "tracking": {
+    "annotated_players_seen": 25,
+    "our_tracks_per_player_median": 16.0,
+    "our_tracks_per_player_p90": 24.6
+   },
+   "team": {
+    "n": 33,
+    "accuracy": 0.576,
+    "note": "the kit clusters are unlabelled; scored under the better of the two possible namings"
+   },
+   "jersey": {
+    "annotated": 16,
+    "read": 1,
+    "read_rate": 0.062,
+    "accuracy_when_read": 1.0
+   },
+   "ball": {
+    "source": "truth",
+    "estimator_quality": "poor",
+    "coverage": 0.955,
+    "estimator_validation": {
+     "truth_frames": 358,
+     "proposed": 258,
+     "recall": 0.721,
+     "median_err_px": 249.6,
+     "within_25px": 0.0
+    }
+   }
+  },
+  {
+   "vid": "SNGS-052",
+   "calibration": {
+    "method": "truth-correspondences",
+    "held_out_median_m": 0.138,
+    "held_out_p90_m": 0.245,
+    "reported_rms_m": 0.138,
+    "frames_uncalibrated": 0
+   },
+   "detection": {
+    "annotated_player_frames": 6923,
+    "recall": 0.809,
+    "unmatched_detections": 39,
+    "match_radius_px": 45.0
+   },
+   "tracking": {
+    "annotated_players_seen": 24,
+    "our_tracks_per_player_median": 9.5,
+    "our_tracks_per_player_p90": 25.7
+   },
+   "team": {
+    "n": 36,
+    "accuracy": 0.639,
+    "note": "the kit clusters are unlabelled; scored under the better of the two possible namings"
+   },
+   "jersey": {
+    "annotated": 44,
+    "read": 0,
+    "read_rate": 0.0,
+    "accuracy_when_read": null
+   },
+   "ball": {
+    "source": "truth",
+    "estimator_quality": "poor",
+    "coverage": 1.0,
+    "estimator_validation": {
+     "truth_frames": 375,
+     "proposed": 375,
+     "recall": 1.0,
+     "median_err_px": 511.6,
+     "within_25px": 0.0
+    }
+   }
+  }
+ ],
+ "identity": {
+  "observations_scored": 55,
+  "clusters": 37,
+  "annotated_identities": 55,
+  "homogeneity": 0.673,
+  "completeness": 1.0
+ },
+ "note": "Ground truth is read only after the fact and never feeds the estimates. Videos without annotations cannot be scored, and their metrics carry the confidence penalty instead."
+}
